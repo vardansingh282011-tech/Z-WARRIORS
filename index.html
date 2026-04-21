@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z Warriors Federation</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --surface-color: #161b22;
+            --primary-color: #f39c12; /* Goku Orange */
+            --secondary-color: #2980b9; /* Z Blue */
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+            --danger: #e74c3c;
+            --success: #2ecc71;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--surface-color);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-placeholder {
+            width: 50px;
+            height: 50px;
+            background: url('https://upload.wikimedia.org/wikipedia/en/thumb/3/3c/Goku_manga_profile.png/220px-Goku_manga_profile.png') center/cover;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1rem;
+            margin-left: 15px;
+            cursor: pointer;
+            padding: 8px 12px;
+            transition: 0.3s;
+        }
+
+        nav button:hover, nav button.active {
+            color: var(--bg-color);
+            background-color: var(--primary-color);
+            border-radius: 4px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: var(--surface-color);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .card h3 { color: var(--primary-color); margin-top: 0; }
+        
+        .stat-box { text-align: center; font-size: 1.5rem; font-weight: bold; color: var(--secondary-color); }
+        .stat-sub { font-size: 0.9rem; color: var(--text-muted); font-weight: normal; }
+
+        /* Members Directory */
+        .member-card {
+            background: var(--surface-color);
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #30363d;
+        }
+        .member-name { font-weight: bold; color: var(--primary-color); font-size: 1.2rem; }
+        .trait-pos { color: var(--success); font-size: 0.9rem; }
+        .trait-neg { color: var(--danger); font-size: 0.9rem; }
+
+        /* Forms */
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            color: white;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        button.action-btn {
+            background: var(--primary-color);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .legacy-act {
+            background: linear-gradient(135deg, #1a1c29 0%, #2a2215 100%);
+            border: 1px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-section">
+            <div class="logo-placeholder"></div>
+            <h2>Z Warriors Federation</h2>
+        </div>
+        <nav>
+            <button class="active" onclick="switchTab('home')">Home & Gov</button>
+            <button onclick="switchTab('chronicles')">Chronicles</button>
+            <button onclick="switchTab('constitution')">Constitution</button>
+            <button onclick="switchTab('citizens')">Citizens List</button>
+            <button onclick="switchTab('elections')">Election Portal</button>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div id="home" class="tab-content active">
+            <h1>The Republic Dashboard</h1>
+            <p>Current Date: March 21, 2026 | Total Messages: <strong>266,000+</strong></p>
+
+            <div class="legacy-act">
+                <h3 style="color: var(--primary-color); margin-top:0;">📜 The Vardan Legacy Act</h3>
+                <p><strong>Enacted: November 2025</strong></p>
+                <p>In recognition of founding the group on Nov 26, 2024, maintaining stability, drafting the Constitution, and navigating the Straw Hat Diplomacy, Vardan Singh is hereby designated the "Architect of the Republic." He shall hold eternal recognition in the archives and immunity from Law 11 (Meme Regulation) as a mark of his foundational contributions.</p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Current Government</h3>
+                    <p><strong>Ruling Coalition:</strong> UPA + NDA + CLSK</p>
+                    <p><strong>President:</strong> Mirza <span style="color:var(--danger)">(Suspended for 2 Days)</span></p>
+                    <p><strong>Chief Parliamentary Leader (CPL):</strong> Vacant/Pending</p>
+                    <p><strong>Opposition:</strong> None (No party secured 10% threshold)</p>
+                </div>
+
+                <div class="card">
+                    <h3>The Judiciary</h3>
+                    <p><strong>Supreme Court CJI Bench:</strong></p>
+                    <ul>
+                        <li>CJI Vardan (Architect & Anchor)</li>
+                        <li>CJI Arnav (CLSK Leader)</li>
+                    </ul>
+                    <p><em>Status: Active following the recovery from the Admin Wars.</em></p>
+                </div>
+
+                <div class="card">
+                    <h3>Warrior of the Term (WOTT)</h3>
+                    <p>Current Titleholders:</p>
+                    <ul>
+                        <li><strong>Mirza</strong></li>
+                        <li><strong>Divyam</strong></li>
+                    </ul>
+                    <p>Past Holder: Vardan</p>
+                </div>
+                
+                <div class="card">
+                    <div class="stat-box">#1<div class="stat-sub">Most Active Citizen: Vardan</div></div>
+                    <hr style="border-color:#30363d">
+                    <div class="stat-box">#2<div class="stat-sub">Second Most Active: Mirza</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="chronicles" class="tab-content">
+            <h1>The Grand Chronicles of Z Warriors</h1>
+            
+            <div class="card" style="margin-bottom: 20px;">
+                <h3>Part I: The Founding (Nov 2024 - Sep 2025)</h3>
+                <p>Founded on Nov 26, 2024 by Vardan Singh and six others. Evolved from natural governance to constitutional democracy in August 2025. The rise of UPA and NDA political parties.</p>
+            </div>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h3>Part II: Diplomacy & Upheaval (Oct 2025)</h3>
+                <p>The "Night of the Duocracy" and the collapse of the Straw Hat Pirates. President Vardan executed the Kanishk-Vardan Treaty, dissolving Straw Hats and granting asylum.</p>
+            </div>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h3>Part III: The Great Trial & Resignation (Nov 2025)</h3>
+                <p>CJI Mirza placed President Vardan, LoP Balram, and Kushagra on trial. Vardan mounted a legendary mathematical defense, winning acquittal 10 to 6. Vardan resigned on the 1-year anniversary, ushering in a new era.</p>
+            </div>
+
+            <div class="card" style="border-color: var(--danger)">
+                <h3>Part IV: The Admin Wars & SBP Rebellion (Late 2025 - Early 2026)</h3>
+                <p>A chain reaction of constitutional anarchy occurred where members illegally occupied offices and stripped admin powers (Vardan, Mirza, Arnav included). Following recovery, Shreyansh's new 'SBP' party defeated the UPA+NDA mega-alliance. However, alliances shifted, exams halted politics, and in the 4th General Election, UPA+NDA triumphed while SBP collapsed below 10%. Currently, Mirza exploited a judicial loophole to seize the Presidency until May 29, 2026, leading to ongoing protests.</p>
+            </div>
+        </div>
+
+        <div id="constitution" class="tab-content">
+            <h1>The Supreme Constitution</h1>
+            <p><strong>Preamble:</strong> We, the members of Z WARRIORS, in order to establish a fair, transparent, and democratic community, do hereby ordain and establish this Constitution, dedicating ourselves to justice, freedom of expression, and responsible governance. [cite: 1] The Preamble is the spritual and functional foundation of Z WARRIORS. [cite: 2]</p>
+            
+            <div class="card" style="margin-bottom: 15px;">
+                <h3>Law 1: Supreme Judicial Empowerment</h3>
+                <p>The CJI possesses Veto Referral Power [cite: 12] and Final Trial Authority over all disciplinary hearings. [cite: 13]</p>
+            </div>
+
+            <div class="card" style="margin-bottom: 15px;">
+                <h3>Law 3 & 4: Party Alliance & Appointments</h3>
+                <p>The winning party appoints the CJI and Elected Administrator. The CJI is strictly non-elective to ensure merit. Unilateral executive appointment is unconstitutional under the 2026 Amendment. [cite: 484]</p>
+            </div>
+
+            <div class="card" style="margin-bottom: 15px;">
+                <h3>Law 21 & 22: Presidential Impeachment</h3>
+                <p>The President can only be removed through a formal No-Confidence Motion passed by at least 80% (⅘) of the total group members. [cite: 277] Once removed, they transition to Nominated Administrator to preserve group knowledge. [cite: 240]</p>
+            </div>
+
+            <div class="card" style="margin-bottom: 15px;">
+                <h3>The 2026 Stability Amendment Act</h3>
+                <p>Any amendment, alteration, reinterpretation, or restructuring affecting The Executive Branch or Judiciary shall require approval by not less than two-thirds (2/3) of total active membership. [cite: 478, 479]</p>
+            </div>
+        </div>
+
+        <div id="citizens" class="tab-content">
+            <h1>Citizens Directory</h1>
+            
+            <div style="background: var(--surface-color); padding: 15px; border-radius: 6px; margin-bottom: 20px;">
+                <h3>Register New Citizen</h3>
+                <input type="text" id="newMemberName" placeholder="Citizen Name">
+                <input type="text" id="newMemberPos" placeholder="Positive Trait / Role">
+                <input type="text" id="newMemberNeg" placeholder="Negative Trait / Flaw">
+                <button class="action-btn" onclick="addMember()">Add to Database</button>
+            </div>
+
+            <div class="grid" id="memberGrid">
+                </div>
+        </div>
+
+        <div id="elections" class="tab-content">
+            <h1>Federation Election Portal</h1>
+            <div class="card" style="text-align: center; padding: 40px;">
+                <h2 style="color: var(--danger);">Polls are currently CLOSED</h2>
+                <p>The 4th General Elections have concluded. UPA + NDA + CLSK command the majority.</p>
+                <p><em>To conduct the next election, the Election Commission will embed the official Google Form here.</em></p>
+                <button class="action-btn" style="background: #30363d; color: #8b949e; cursor: not-allowed;">Access Ballot Box</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab Navigation
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Member Data Array (Populated from User Context)
+        let members = [
+            { name: "Vardan Singh", pos: "Architect & Anchor of the Republic. Most Active.", neg: "Participated in the chaotic Admin Wars." },
+            { name: "Mirza", pos: "Sharp-minded, current WOTT. Highly active.", neg: "Exploits judicial loopholes (Current disputed President)." },
+            { name: "Arnav Singh", pos: "Strong political instincts, CLSK Leader, CJI.", neg: "Can be ruthless in power shifts." },
+            { name: "Shreyansh", pos: "Disruptive newcomer, formed the SBP.", neg: "SBP collapsed completely in the 4th elections." },
+            { name: "Divyam", pos: "Highly expressive, energetic, current WOTT.", neg: "Prone to emotional voting." },
+            { name: "Balram", pos: "Strong opposition anchor & alliance builder.", neg: "Struggles when out of coalition power." },
+            { name: "Kushagra", pos: "Fierce defender of democratic procedure (Straw Hat revolt).", neg: "Can be rigidly legalistic." },
+            { name: "Ahaan", pos: "Calm, the voice of mild reason.", neg: "Sometimes too passive during crises." },
+            { name: "Yatharth", pos: "Humorous, initiates strong discussions.", neg: "Occasionally requires mediation." },
+            { name: "Kanishk", pos: "Successfully integrated via Treaty of Dissolution.", neg: "Former coup leader in Straw Hats." },
+            { name: "Ayaan", pos: "Brings high energy and enthusiasm.", neg: "Contributed to early group turbulence." },
+            { name: "Omar", pos: "Sharp humor.", neg: "Occasional agent of chaos." }
+        ];
+
+        // Fill remaining members with default traits
+        const remainingNames = ["Arnav Kumar", "Akshat Kumar", "Umang", "Tejas Vijay", "Tejas", "Shriyansh", "Yajat", "Shaurya", "Sankalp", "Kushal", "Aarit", "Jaivardhan", "Rudra", "Shaunak"];
+        
+        remainingNames.forEach(name => {
+            members.push({ name: name, pos: "Valued citizen of the Republic.", neg: "Awaiting historical significance." });
+        });
+
+        // Render Members
+        function renderMembers() {
+            const grid = document.getElementById('memberGrid');
+            grid.innerHTML = '';
+            members.forEach(m => {
+                grid.innerHTML += `
+                    <div class="member-card">
+                        <div class="member-name">${m.name}</div>
+                        <div class="trait-pos"><strong>[+]</strong> ${m.pos}</div>
+                        <div class="trait-neg"><strong>[-]</strong> ${m.neg}</div>
+                    </div>
+                `;
+            });
+        }
+
+        // Add Member Function
+        function addMember() {
+            const name = document.getElementById('newMemberName').value;
+            const pos = document.getElementById('newMemberPos').value;
+            const neg = document.getElementById('newMemberNeg').value;
+            
+            if(name) {
+                members.unshift({ name, pos: pos || "Valued citizen.", neg: neg || "None recorded." });
+                renderMembers();
+                document.getElementById('newMemberName').value = '';
+                document.getElementById('newMemberPos').value = '';
+                document.getElementById('newMemberNeg').value = '';
+            }
+        }
+
+        // Initialize
+        renderMembers();
+    </script>
+</body>
+</html>
